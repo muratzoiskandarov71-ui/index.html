@@ -865,3 +865,133 @@ function sendOrder() {
 
 renderShop();
 </script>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>maga.shop.tj — Магазин пополнения</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f3f4f6; color: #111; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+    .item { border: 2px solid #e5e7eb; border-radius: 10px; padding: 12px; cursor: pointer; background: #fff; text-align: left; }
+    .item.active { border-color: #e11d48; background: #fff1f2; }
+    .price { color: #e11d48; font-weight: 700; margin-top: 6px; }
+    .tabs button, .btn { border: none; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+    .tabs .active { background: #e11d48; color: #fff; }
+    .btn-red { background: #e11d48; color: #fff; width: 100%; font-size: 16px; }
+    .pay { border: 1px solid #d1d5db; border-radius: 10px; padding: 12px; margin-top: 8px; background: #fafafa; }
+    .muted { color: #6b7280; font-size: 14px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card top">
+      <div><b>maga.shop.tj</b> <span class="muted">• 1–5 мин • Только ID</span></div>
+      <a href="https://t.me/maga.shop.tj" target="_blank">Поддержка</a>
+    </div>
+
+    <div class="card">
+      <b>1. ID игрока</b>
+      <input id="playerId" placeholder="Введите ID игрока (например: 184920384)" />
+    </div>
+
+    <div class="card">
+      <b>2. Выберите товар</b>
+      <div class="tabs" style="margin-top:10px;">
+        <button id="tabDiamonds" class="active" onclick="setTab('diamonds')">Алмазы</button>
+        <button id="tabVouchers" onclick="setTab('vouchers')">Ваучеры и пропуск</button>
+      </div>
+      <div id="productsGrid" class="grid"></div>
+    </div>
+
+    <div class="card">
+      <b>3. Способ оплаты</b>
+      <div class="pay">
+        <b>Dushanbe City</b> — карта: <b id="cardNum">9762000264101006</b>
+        <button onclick="copyCard()" style="margin-left:8px;padding:4px 8px;cursor:pointer;">Копировать</button>
+      </div>
+      <div class="pay muted">Alif Mobi — Скоро</div>
+      <div class="pay muted">Эсхата Онлайн — Скоро</div>
+    </div>
+
+    <div class="card">
+      <div id="summary" style="margin-bottom:10px;"><b>Выберите товар</b></div>
+      <button class="btn btn-red" onclick="payOrder()">Оплатить в Telegram</button>
+    </div>
+  </div>
+
+  <script>
+    const NICK = "maga.shop.tj";
+    const CARD = "9762000264101006";
+    const DATA = {
+      diamonds: [
+        { name: "100 алмазов", price: "10.60 см" },
+        { name: "310 алмазов", price: "28.40 см" },
+        { name: "520 алмазов", price: "46.45 см" },
+        { name: "1060 алмазов", price: "86.10 см" },
+        { name: "2180 алмазов", price: "165.50 см" },
+        { name: "5600 алмазов", price: "420.00 см" }
+      ],
+      vouchers: [
+        { name: "Ваучер на неделю", price: "17.45 см" },
+        { name: "Ваучер на месяц", price: "75.00 см" },
+        { name: "Пропуск", price: "36.98 см" }
+      ]
+    };
+
+    let tab = "diamonds";
+    let selected = DATA.diamonds[0];
+
+    function setTab(next) {
+      tab = next;
+      document.getElementById("tabDiamonds").classList.toggle("active", tab === "diamonds");
+      document.getElementById("tabVouchers").classList.toggle("active", tab === "vouchers");
+      selected = DATA[tab][0];
+      render();
+      updateSummary();
+    }
+
+    function pick(index) {
+      selected = DATA[tab][index];
+      render();
+      updateSummary();
+    }
+
+    function render() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = DATA[tab].map((p, i) => `
+        <button type="button" class="item ${selected.name === p.name ? "active" : ""}" onclick="pick(${i})">
+          <div><b>${p.name}</b></div>
+          <div class="price">${p.price}</div>
+        </button>
+      `).join("");
+    }
+
+    function updateSummary() {
+      document.getElementById("summary").innerHTML =
+        `<b>${selected.name}</b> • ${selected.price} • Dushanbe City <b>${CARD}</b>`;
+    }
+
+    function copyCard() {
+      navigator.clipboard.writeText(CARD);
+      alert("Карта скопирована: " + CARD);
+    }
+
+    function payOrder() {
+      const id = document.getElementById("playerId").value.trim() || "не указан";
+      const text = encodeURIComponent(
+        `Заказ ${NICK}\nID: ${id}\nТовар: ${selected.name}\nЦена: ${selected.price}\nОплата: Dushanbe City ${CARD}`
+      );
+      window.open(`https://t.me/${NICK}?text=${text}`, "_blank");
+    }
+
+    render();
+    updateSummary();
+  </script>
+</body>
+</html>
