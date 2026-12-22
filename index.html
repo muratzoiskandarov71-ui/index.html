@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DiamondZone — Магазин пополнения Free Fire</title>
+  <title>Maga Shop — Магазин пополнения Free Fire</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -34,7 +34,6 @@
       padding-bottom: 96px;
     }
 
-    /* Навигация */
     .header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -120,7 +119,6 @@
       padding: 18px 16px;
     }
 
-    /* Баннер */
     .hero {
       background: linear-gradient(125deg, #18181b 0%, #3f3f46 65%, #e11d48 160%);
       color: #fff;
@@ -158,7 +156,6 @@
       font-weight: 600;
     }
 
-    /* Сетка основного интерфейса */
     .layout {
       display: grid;
       grid-template-columns: 1fr 310px;
@@ -216,7 +213,6 @@
       font-weight: 700;
     }
 
-    /* Шаг 1: ID + Кнопка входа */
     .id-row {
       display: flex;
       gap: 8px;
@@ -279,7 +275,6 @@
       margin-top: 8px;
     }
 
-    /* Вкладки категорий */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -304,7 +299,6 @@
       color: var(--brand);
     }
 
-    /* Сетка товаров */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
@@ -367,7 +361,6 @@
       margin-top: 8px;
     }
 
-    /* Методы оплаты */
     .pay-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -385,13 +378,19 @@
       background: #fff;
     }
 
-    .pay-card:hover {
+    .pay-card:hover:not(.disabled) {
       border-color: #fda4af;
     }
 
     .pay-card.active {
       border-color: var(--brand);
       background: var(--brand-soft);
+    }
+
+    .pay-card.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: #f9fafb;
     }
 
     .pay-icon {
@@ -445,7 +444,6 @@
       cursor: not-allowed;
     }
 
-    /* Боковая панель итога (ПК) */
     .sidebar {
       position: sticky;
       top: 74px;
@@ -515,7 +513,6 @@
       display: none;
     }
 
-    /* Мобильная нижняя панель */
     .mobile-bar {
       display: none;
       position: fixed;
@@ -542,7 +539,6 @@
       }
     }
 
-    /* Модальное окно подтверждения заказа */
     .modal-bg {
       display: none;
       position: fixed;
@@ -615,7 +611,7 @@
     <div class="header-inner">
       <div class="logo">
         <div class="logo-mark">💎</div>
-        <span>DiamondZone</span>
+        <span>maga.shop.tj</span>
       </div>
       <div class="header-actions">
         <div class="curr-switch">
@@ -623,7 +619,7 @@
           <button type="button" class="curr-btn" data-curr="RUB" onclick="setCurrency('RUB')">RUB</button>
           <button type="button" class="curr-btn" data-curr="USD" onclick="setCurrency('USD')">USD</button>
         </div>
-        <a class="support-link" href="https://t.me/your_shop_username" target="_blank" rel="noopener">Поддержка</a>
+        <a class="support-link" href="https://t.me/maga.shop.tj" target="_blank" rel="noopener">Поддержка</a>
       </div>
     </div>
   </header>
@@ -632,7 +628,7 @@
     <section class="hero">
       <div>
         <h1>Free Fire — Пополнение по ID</h1>
-        <p>Быстрая покупка алмазов, ваучеров и Эво-доступа без передачи пароля.</p>
+        <p>Быстрая покупка алмазов, ваучеров и пропуска без передачи пароля.</p>
       </div>
       <div class="hero-badges">
         <span class="hero-badge">⚡ 1–5 мин</span>
@@ -642,9 +638,7 @@
     </section>
 
     <div class="layout">
-      <!-- Левая колонка: шаги -->
       <div>
-        <!-- Шаг 1 -->
         <section class="card">
           <div class="step-header">
             <div class="step-left">
@@ -663,7 +657,6 @@
           <p class="hint">Зайдите в игру → нажмите на аватар в левом верхнем углу → скопируйте ID под никнеймом.</p>
         </section>
 
-        <!-- Шаг 2 -->
         <section class="card">
           <div class="step-header">
             <div class="step-left">
@@ -673,13 +666,11 @@
           </div>
           <div class="tabs">
             <button type="button" class="tab-btn active" data-tab="diamonds" onclick="setTab('diamonds')">Алмазы</button>
-            <button type="button" class="tab-btn" data-tab="vouchers" onclick="setTab('vouchers')">Ваучеры</button>
-            <button type="button" class="tab-btn" data-tab="evo" onclick="setTab('evo')">Эво-доступ</button>
+            <button type="button" class="tab-btn" data-tab="vouchers" onclick="setTab('vouchers')">Ваучеры и пропуск</button>
           </div>
           <div class="grid" id="productsGrid"></div>
         </section>
 
-        <!-- Шаг 3 -->
         <section class="card">
           <div class="step-header">
             <div class="step-left">
@@ -695,7 +686,6 @@
         </section>
       </div>
 
-      <!-- Правая колонка: итог (ПК) -->
       <aside class="sidebar">
         <div class="card">
           <div class="step-title" style="margin-bottom: 12px;">Ваш заказ</div>
@@ -719,7 +709,6 @@
     </div>
   </main>
 
-  <!-- Мобильная панель -->
   <div class="mobile-bar">
     <div>
       <div style="font-size:12px;color:#6b7280;" id="mobInfo">Выберите товар</div>
@@ -728,7 +717,6 @@
     <button type="button" class="btn-primary" onclick="openCheckout()">Оплатить</button>
   </div>
 
-  <!-- Модалка заказа -->
   <div class="modal-bg" id="orderModal">
     <div class="modal">
       <h3>Подтверждение заказа</h3>
@@ -748,10 +736,10 @@
 
   <script>
     const CONFIG = {
-      telegramUsername: "your_shop_username",
+      telegramUsername: "maga.shop.tj",
       promos: { SALE5: 0.05, FF10: 0.10 },
       rates: {
-        TJS: { symbol: "TJS", mult: 1, dec: 2 },
+        TJS: { symbol: "см", mult: 1, dec: 2 },
         RUB: { symbol: "₽", mult: 9.5, dec: 0 },
         USD: { symbol: "$", mult: 0.092, dec: 2 }
       }
@@ -759,28 +747,24 @@
 
     const PRODUCTS = {
       diamonds: [
-        { id: "d100", icon: "💎", name: "100 алмазов", bonus: "+10 бонус", baseTjs: 11 },
-        { id: "d310", icon: "💎", name: "310 алмазов", bonus: "+31 бонус", baseTjs: 32, tag: "Хит" },
-        { id: "d520", icon: "💎", name: "520 алмазов", bonus: "+52 бонус", baseTjs: 52 },
-        { id: "d1060", icon: "💎", name: "1060 алмазов", bonus: "+106 бонус", baseTjs: 105 },
-        { id: "d2180", icon: "💎", name: "2180 алмазов", bonus: "+218 бонус", baseTjs: 210, tag: "Выгодно" },
-        { id: "d5600", icon: "💎", name: "5600 алмазов", bonus: "+560 бонус", baseTjs: 520 }
+        { id: "d100", icon: "💎", name: "100 алмазов", bonus: "Пополнение по ID", baseTjs: 10.60 },
+        { id: "d310", icon: "💎", name: "310 алмазов", bonus: "Пополнение по ID", baseTjs: 28.40, tag: "Хит" },
+        { id: "d520", icon: "💎", name: "520 алмазов", bonus: "Пополнение по ID", baseTjs: 46.45 },
+        { id: "d1060", icon: "💎", name: "1060 алмазов", bonus: "Пополнение по ID", baseTjs: 86.10 },
+        { id: "d2180", icon: "💎", name: "2180 алмазов", bonus: "Пополнение по ID", baseTjs: 165.50, tag: "Выгодно" },
+        { id: "d5600", icon: "💎", name: "5600 алмазов", bonus: "Пополнение по ID", baseTjs: 420.00 }
       ],
       vouchers: [
-        { id: "vw", icon: "🎫", name: "Недельный ваучер", bonus: "450 алмазов всего", baseTjs: 22 },
-        { id: "vm", icon: "🎟️", name: "Месячный ваучер", bonus: "2600 алмазов всего", baseTjs: 105, tag: "Топ" }
-      ],
-      evo: [
-        { id: "e3", icon: "🔥", name: "Эво-доступ 3 дня", bonus: "Ускоренная прокачка", baseTjs: 10 },
-        { id: "e7", icon: "🔥", name: "Эво-доступ 7 дней", bonus: "Макс. выгода", baseTjs: 18 },
-        { id: "e30", icon: "🔥", name: "Эво-доступ 30 дней", bonus: "Полный месяц", baseTjs: 45 }
+        { id: "vw", icon: "🎫", name: "Ваучер на неделю", bonus: "Активация по ID", baseTjs: 17.45 },
+        { id: "vm", icon: "🎟️", name: "Ваучер на месяц", bonus: "Активация по ID", baseTjs: 75.00, tag: "Топ" },
+        { id: "bp", icon: "🔥", name: "Пропуск", bonus: "Активация по ID", baseTjs: 36.98 }
       ]
     };
 
     const PAYMENTS = [
-      { id: "dc", icon: "🏦", name: "Dushanbe City", sub: "Перевод по номеру", req: "+992 90 000 00 01 (DC)" },
-      { id: "alif", icon: "💳", name: "Alif Mobi", sub: "Кошелёк / карта", req: "+992 91 000 00 02 (Alif)" },
-      { id: "korti", icon: "💰", name: "Корти Милли", sub: "Любой банк РТ", req: "5058 2700 0000 0000" }
+      { id: "dc", icon: "🏦", name: "Dushanbe City", sub: "Перевод на карту", req: "9762000264101006", disabled: false },
+      { id: "alif", icon: "💳", name: "Alif Mobi", sub: "Скоро", req: "", disabled: true },
+      { id: "eskhata", icon: "🏛️", name: "Эсхата Онлайн", sub: "Скоро", req: "", disabled: true }
     ];
 
     const state = {
@@ -796,62 +780,7 @@
     function formatPrice(baseTjs) {
       const r = CONFIG.rates[state.currency];
       const val = baseTjs * r.mult;
-      return `${r.dec === 0 ? Math.round(val) : val.toFixed(r.dec)} ${r.symbol}`;
-    }
-
-    function getProduct() {
-      return [...PRODUCTS.diamonds, ...PRODUCTS.vouchers, ...PRODUCTS.evo].find(p => p.id === state.productId) || null;
-    }
-
-    function getPayment() {
-      return PAYMENTS.find(p => p.id === state.paymentId) || null;
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 1800);
-    }
-
-    function setCurrency(curr) {
-      state.currency = curr;
-      document.querySelectorAll(".curr-btn").forEach(b => b.classList.toggle("active", b.dataset.curr === curr));
-      renderProducts();
-      updateSummary();
-    }
-
-    function setTab(tab) {
-      state.tab = tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      renderProducts();
-    }
-
-    function verifyId() {
-      const input = document.getElementById("playerId");
-      const clean = input.value.replace(/\D/g, "");
-      if (clean.length < 5) {
-        showToast("Введите корректный ID (от 5 цифр)");
-        return;
-      }
-      state.playerId = clean;
-      input.value = clean;
-      document.getElementById("verifiedIdText").textContent = clean;
-      document.getElementById("accountPill").classList.add("show");
-      updateSummary();
-    }
-
-    function resetId() {
-      document.getElementById("accountPill").classList.remove("show");
-      document.getElementById("playerId").focus();
-    }
-
-    function applyPromo() {
-      const code = document.getElementById("promoInput").value.trim().toUpperCase();
-      if (CONFIG.promos[code]) {
-        state.discount = CONFIG.promos[code];
-        state.promoCode = code;
-        showToast(`Промокод ${code} применён`);
+      return `${r.dec === 0 ? Math.round(val) : val.toFixed(r.dec)} ${r.symbol}`; }  function getProduct() { return [...PRODUCTS.diamonds, ...PRODUCTS.vouchers].find(p => p.id === state.productId) \vert{}\vert{} null; }  function getPayment() { return PAYMENTS.find(p => p.id === state.paymentId) \vert{}\vert{} null; }  function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }  function setCurrency(curr) { state.currency = curr; document.querySelectorAll(".curr-btn").forEach(b => b.classList.toggle("active", b.dataset.curr === curr)); renderProducts(); updateSummary(); }  function setTab(tab) { state.tab = tab; document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab)); renderProducts(); }  function verifyId() { const input = document.getElementById("playerId"); const clean = input.value.replace(/\D/g, ""); if (clean.length < 5) { showToast("Введите корректный ID (от 5 цифр)"); return; } state.playerId = clean; input.value = clean; document.getElementById("verifiedIdText").textContent = clean; document.getElementById("accountPill").classList.add("show"); updateSummary(); }  function resetId() { document.getElementById("accountPill").classList.remove("show"); document.getElementById("playerId").focus(); }  function applyPromo() { const code = document.getElementById("promoInput").value.trim().toUpperCase(); if (CONFIG.promos[code]) { state.discount = CONFIG.promos[code]; state.promoCode = code; showToast(`Промокод ${code} применён`);
       } else {
         state.discount = 0;
         state.promoCode = "";
@@ -874,123 +803,4 @@
 
     function renderPayments() {
       document.getElementById("paymentsGrid").innerHTML = PAYMENTS.map(p => `
-        <div class="pay-card ${state.paymentId === p.id ? "active" : ""}" onclick="selectPayment('${p.id}')">
-          <div class="pay-icon">${p.icon}</div>
-          <div>
-            <div class="pay-name">${p.name}</div>
-            <div class="pay-sub">${p.sub}</div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function selectProduct(id) {
-      state.productId = id;
-      renderProducts();
-      updateSummary();
-    }
-
-    function selectPayment(id) {
-      state.paymentId = id;
-      renderPayments();
-      updateSummary();
-    }
-
-    function updateSummary() {
-      const prod = getProduct();
-      const pay = getPayment();
-      const finalTjs = prod ? prod.baseTjs * (1 - state.discount) : 0;
-      const discTjs = prod ? prod.baseTjs * state.discount : 0;
-
-      document.getElementById("sumId").textContent = state.playerId || "—";
-      document.getElementById("sumProd").textContent = prod ? prod.name : "—";
-      document.getElementById("sumPay").textContent = pay ? pay.name : "—";
-      document.getElementById("sumDisc").textContent = discTjs > 0 ? `-${formatPrice(discTjs)}` : "0";
-      document.getElementById("sumTotal").textContent = formatPrice(finalTjs);
-
-      document.getElementById("mobInfo").textContent = prod ? `${prod.name} • ${pay ? pay.name : ""}` : "Выберите товар";
-      document.getElementById("mobTotal").textContent = formatPrice(finalTjs);
-
-      const reqText = document.getElementById("reqText");
-      const copyBtn = document.getElementById("copyReqBtn");
-      if (pay) {
-        reqText.textContent = `${pay.name}: ${pay.req}`;
-        copyBtn.disabled = false;
-      } else {
-        reqText.textContent = "Выберите способ оплаты, чтобы увидеть реквизиты.";
-        copyBtn.disabled = true;
-      }
-      document.getElementById("errorMsg").style.display = "none";
-    }
-
-    function copyText(text, msg) {
-      navigator.clipboard?.writeText(text).catch(() => {
-        const el = document.createElement("textarea");
-        el.value = text;
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand("copy");
-        document.body.removeChild(el);
-      });
-      showToast(msg);
-    }
-
-    function copyRequisites() {
-      const pay = getPayment();
-      if (pay) copyText(pay.req, "Реквизиты скопированы");
-    }
-
-    function buildOrderText() {
-      const prod = getProduct();
-      const pay = getPayment();
-      const finalTjs = prod.baseTjs * (1 - state.discount);
-      return [
-        "Новый заказ Free Fire:",
-        `ID игрока: ${state.playerId}`,
-        `Товар: ${prod.name} (${prod.bonus})`,
-        `Оплата: ${pay.name} (${pay.req})`,
-        state.promoCode ? `Промокод: ${state.promoCode}` : null,
-        `Итого к оплате: ${formatPrice(finalTjs)}`
-      ].filter(Boolean).join("\n");
-    }
-
-    function openCheckout() {
-      const id = document.getElementById("playerId").value.replace(/\D/g, "");
-      if (id.length < 5) {
-        const err = document.getElementById("errorMsg");
-        err.textContent = "Введите ID игрока (минимум 5 цифр).";
-        err.style.display = "block";
-        showToast("Введите ID игрока");
-        return;
-      }
-      state.playerId = id;
-      updateSummary();
-      document.getElementById("orderText").value = buildOrderText();
-      document.getElementById("orderModal").classList.add("show");
-    }
-
-    function closeModal() {
-      document.getElementById("orderModal").classList.remove("show");
-    }
-
-    function copyOrder() {
-      copyText(document.getElementById("orderText").value, "Текст заказа скопирован");
-    }
-
-    function sendTelegram() {
-      const url = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(document.getElementById("orderText").value)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    document.getElementById("playerId").addEventListener("input", (e) => {
-      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 15);
-      state.playerId = e.target.value;
-      updateSummary();
-    });
-
-    renderProducts();
-    renderPayments();
-    updateSummary();
-  </script>
-</body>
-</html>
+        <div class="pay-card ${state.paymentId ===
