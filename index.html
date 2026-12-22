@@ -804,3 +804,64 @@
     function renderPayments() {
       document.getElementById("paymentsGrid").innerHTML = PAYMENTS.map(p => `
         <div class="pay-card ${state.paymentId ===
+<div id="productsGrid"></div>
+<div id="paymentsGrid"></div>
+<div id="orderSummary"></div>
+<button id="sendBtn" onclick="sendOrder()">Оплатить в Telegram</button>
+
+<script>
+const SHOP = {
+  nick: "maga.shop.tj",
+  card: "9762000264101006",
+  items: [
+    { name: "100 алмазов", price: "10.60 см" },
+    { name: "310 алмазов", price: "28.40 см" },
+    { name: "520 алмазов", price: "46.45 см" },
+    { name: "1060 алмазов", price: "86.10 см" },
+    { name: "2180 алмазов", price: "165.50 см" },
+    { name: "5600 алмазов", price: "420.00 см" },
+    { name: "Ваучер на неделю", price: "17.45 см" },
+    { name: "Ваучер на месяц", price: "75.00 см" },
+    { name: "Пропуск", price: "36.98 см" }
+  ]
+};
+
+let selectedItem = SHOP.items[0];
+
+function renderShop() {
+  const grid = document.getElementById("productsGrid");
+  grid.innerHTML = SHOP.items.map((item, i) => `
+    <button type="button" onclick="pickItem(${i})" style="margin:4px;padding:10px;">
+      ${item.name} — <b>${item.price}</b>
+    </button>
+  `).join("");
+
+  document.getElementById("paymentsGrid").innerHTML = `
+    <div>Dushanbe City: <b>${SHOP.card}</b></div>
+    <div>Alif Mobi: Скоро</div>
+    <div>Эсхата Онлайн: Скоро</div>
+  `;
+  updateOrder();
+}
+
+function pickItem(i) {
+  selectedItem = SHOP.items[i];
+  updateOrder();
+}
+
+function updateOrder() {
+  document.getElementById("orderSummary").innerText =
+    `${selectedItem.name} (${selectedItem.price}) • Dushanbe City ${SHOP.card}`;
+}
+
+function sendOrder() {
+  const idInput = document.querySelector('input[placeholder*="ID"]') || document.querySelector("input");
+  const playerId = (idInput && idInput.value.trim()) || "не указан";
+  const text = encodeURIComponent(
+    `Заказ ${SHOP.nick}\nID: ${playerId}\nТовар: ${selectedItem.name} (${selectedItem.price})\nОплата: Dushanbe City ${SHOP.card}`
+  );
+  window.open(`https://t.me/${SHOP.nick}?text=${text}`, "_blank");
+}
+
+renderShop();
+</script>
