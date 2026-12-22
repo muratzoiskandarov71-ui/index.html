@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiamondZone — Магазин пополнения Free Fire</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --dark: #18181b;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --brand: #e11d48;
+      --brand-hover: #be123c;
+      --brand-soft: #fff1f2;
+      --green: #16a34a;
+      --blue: #0284c7;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 96px;
+    }
+
+    /* Навигация */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e11d48, #f97316);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .curr-switch {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .curr-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .curr-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .support-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 9px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Баннер */
+    .hero {
+      background: linear-gradient(125deg, #18181b 0%, #3f3f46 65%, #e11d48 160%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: #e4e4e7;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.14);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Сетка основного интерфейса */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Шаг 1: ID + Кнопка входа */
+    .id-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .id-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      outline: none;
+      background: #fafafa;
+    }
+
+    .id-row input:focus {
+      border-color: var(--brand);
+      background: #fff;
+    }
+
+    .btn-dark {
+      border: none;
+      background: var(--dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-dark:hover {
+      background: #27272a;
+    }
+
+    .account-pill {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 600;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .account-pill.show {
+      display: flex;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Вкладки категорий */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* Сетка товаров */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .product-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      background: #fff;
+      position: relative;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .product-card:hover {
+      border-color: #fda4af;
+    }
+
+    .product-card.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .tag {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .p-icon {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .p-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .p-bonus {
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .p-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brand);
+      margin-top: 8px;
+    }
+
+    /* Методы оплаты */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .pay-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .pay-card:hover {
+      border-color: #fda4af;
+    }
+
+    .pay-card.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .pay-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .pay-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pay-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .req-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Боковая панель итога (ПК) */
+    .sidebar {
+      position: sticky;
+      top: 74px;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .sum-row span {
+      color: var(--muted);
+    }
+
+    .sum-divider {
+      border-top: 1px solid var(--border);
+      margin: 12px 0;
+    }
+
+    .sum-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .promo-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .error {
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Мобильная нижняя панель */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 40;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.07);
+    }
+
+    @media (max-width: 820px) {
+      .mobile-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .mobile-bar .btn-primary {
+        width: auto;
+        padding: 11px 18px;
+      }
+    }
+
+    /* Модальное окно подтверждения заказа */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .modal h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .modal textarea {
+      width: 100%;
+      min-height: 125px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      background: #fafafa;
+      resize: none;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      background: var(--dark);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: 0.2s;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark">💎</div>
+        <span>DiamondZone</span>
+      </div>
+      <div class="header-actions">
+        <div class="curr-switch">
+          <button type="button" class="curr-btn active" data-curr="TJS" onclick="setCurrency('TJS')">TJS</button>
+          <button type="button" class="curr-btn" data-curr="RUB" onclick="setCurrency('RUB')">RUB</button>
+          <button type="button" class="curr-btn" data-curr="USD" onclick="setCurrency('USD')">USD</button>
+        </div>
+        <a class="support-link" href="https://t.me/your_shop_username" target="_blank" rel="noopener">Поддержка</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Free Fire — Пополнение по ID</h1>
+        <p>Быстрая покупка алмазов, ваучеров и Эво-доступа без передачи пароля.</p>
+      </div>
+      <div class="hero-badges">
+        <span class="hero-badge">⚡ 1–5 мин</span>
+        <span class="hero-badge">🔒 Только ID</span>
+        <span class="hero-badge">💬 Поддержка 24/7</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- Левая колонка: шаги -->
+      <div>
+        <!-- Шаг 1 -->
+        <section class="card">
+          <div class="step-header">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-title">Вход по ID игрока</div>
+            </div>
+          </div>
+          <div class="id-row">
+            <input type="text" id="playerId" placeholder="Введите ID игрока (например: 184920384)" inputmode="numeric" />
+            <button type="button" class="btn-dark" onclick="verifyId()">Подтвердить ID</button>
+          </div>
+          <div class="account-pill" id="accountPill">
+            <span>✅ ID подтверждён: <strong id="verifiedIdText"></strong></span>
+            <button type="button" class="btn-outline" onclick="resetId()">Изменить</button>
+          </div>
+          <p class="hint">Зайдите в игру → нажмите на аватар в левом верхнем углу → скопируйте ID под никнеймом.</p>
+        </section>
+
+        <!-- Шаг 2 -->
+        <section class="card">
+          <div class="step-header">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-title">Выберите товар</div>
+            </div>
+          </div>
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="diamonds" onclick="setTab('diamonds')">Алмазы</button>
+            <button type="button" class="tab-btn" data-tab="vouchers" onclick="setTab('vouchers')">Ваучеры</button>
+            <button type="button" class="tab-btn" data-tab="evo" onclick="setTab('evo')">Эво-доступ</button>
+          </div>
+          <div class="grid" id="productsGrid"></div>
+        </section>
+
+        <!-- Шаг 3 -->
+        <section class="card">
+          <div class="step-header">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-title">Способ оплаты</div>
+            </div>
+          </div>
+          <div class="pay-grid" id="paymentsGrid"></div>
+          <div class="req-box">
+            <span id="reqText">Выберите способ оплаты, чтобы увидеть реквизиты.</span>
+            <button type="button" class="btn-outline" id="copyReqBtn" onclick="copyRequisites()" disabled>Копировать</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Правая колонка: итог (ПК) -->
+      <aside class="sidebar">
+        <div class="card">
+          <div class="step-title" style="margin-bottom: 12px;">Ваш заказ</div>
+          <div class="sum-row"><span>ID игрока</span><strong id="sumId">—</strong></div>
+          <div class="sum-row"><span>Товар</span><strong id="sumProd">—</strong></div>
+          <div class="sum-row"><span>Оплата</span><strong id="sumPay">—</strong></div>
+          <div class="sum-row"><span>Скидка</span><strong id="sumDisc">0</strong></div>
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Промокод (например SALE5)" />
+            <button type="button" class="btn-outline" onclick="applyPromo()">ОК</button>
+          </div>
+          <div class="sum-divider"></div>
+          <div class="sum-total">
+            <span>Итого</span>
+            <span id="sumTotal">0.00 TJS</span>
+          </div>
+          <button type="button" class="btn-primary" onclick="openCheckout()">Перейти к оплате</button>
+          <p class="error" id="errorMsg"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Мобильная панель -->
+  <div class="mobile-bar">
+    <div>
+      <div style="font-size:12px;color:#6b7280;" id="mobInfo">Выберите товар</div>
+      <div style="font-size:17px;font-weight:800;" id="mobTotal">0.00 TJS</div>
+    </div>
+    <button type="button" class="btn-primary" onclick="openCheckout()">Оплатить</button>
+  </div>
+
+  <!-- Модалка заказа -->
+  <div class="modal-bg" id="orderModal">
+    <div class="modal">
+      <h3>Подтверждение заказа</h3>
+      <p style="font-size:13px;color:#6b7280;margin-bottom:10px;">
+        Оплатите по реквизитам и отправьте текст заказа вместе со скрином чека в Telegram.
+      </p>
+      <textarea id="orderText" readonly></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="copyOrder()">Копировать</button>
+        <button type="button" class="btn-primary" onclick="sendTelegram()">Открыть Telegram</button>
+      </div>
+      <button type="button" class="btn-outline" style="width:100%;margin-top:8px;" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Скопировано</div>
+
+  <script>
+    const CONFIG = {
+      telegramUsername: "your_shop_username",
+      promos: { SALE5: 0.05, FF10: 0.10 },
+      rates: {
+        TJS: { symbol: "TJS", mult: 1, dec: 2 },
+        RUB: { symbol: "₽", mult: 9.5, dec: 0 },
+        USD: { symbol: "$", mult: 0.092, dec: 2 }
+      }
+    };
+
+    const PRODUCTS = {
+      diamonds: [
+        { id: "d100", icon: "💎", name: "100 алмазов", bonus: "+10 бонус", baseTjs: 11 },
+        { id: "d310", icon: "💎", name: "310 алмазов", bonus: "+31 бонус", baseTjs: 32, tag: "Хит" },
+        { id: "d520", icon: "💎", name: "520 алмазов", bonus: "+52 бонус", baseTjs: 52 },
+        { id: "d1060", icon: "💎", name: "1060 алмазов", bonus: "+106 бонус", baseTjs: 105 },
+        { id: "d2180", icon: "💎", name: "2180 алмазов", bonus: "+218 бонус", baseTjs: 210, tag: "Выгодно" },
+        { id: "d5600", icon: "💎", name: "5600 алмазов", bonus: "+560 бонус", baseTjs: 520 }
+      ],
+      vouchers: [
+        { id: "vw", icon: "🎫", name: "Недельный ваучер", bonus: "450 алмазов всего", baseTjs: 22 },
+        { id: "vm", icon: "🎟️", name: "Месячный ваучер", bonus: "2600 алмазов всего", baseTjs: 105, tag: "Топ" }
+      ],
+      evo: [
+        { id: "e3", icon: "🔥", name: "Эво-доступ 3 дня", bonus: "Ускоренная прокачка", baseTjs: 10 },
+        { id: "e7", icon: "🔥", name: "Эво-доступ 7 дней", bonus: "Макс. выгода", baseTjs: 18 },
+        { id: "e30", icon: "🔥", name: "Эво-доступ 30 дней", bonus: "Полный месяц", baseTjs: 45 }
+      ]
+    };
+
+    const PAYMENTS = [
+      { id: "dc", icon: "🏦", name: "Dushanbe City", sub: "Перевод по номеру", req: "+992 90 000 00 01 (DC)" },
+      { id: "alif", icon: "💳", name: "Alif Mobi", sub: "Кошелёк / карта", req: "+992 91 000 00 02 (Alif)" },
+      { id: "korti", icon: "💰", name: "Корти Милли", sub: "Любой банк РТ", req: "5058 2700 0000 0000" }
+    ];
+
+    const state = {
+      currency: "TJS",
+      tab: "diamonds",
+      playerId: "",
+      productId: "d310",
+      paymentId: "dc",
+      discount: 0,
+      promoCode: ""
+    };
+
+    function formatPrice(baseTjs) {
+      const r = CONFIG.rates[state.currency];
+      const val = baseTjs * r.mult;
+      return `${r.dec === 0 ? Math.round(val) : val.toFixed(r.dec)} ${r.symbol}`;
+    }
+
+    function getProduct() {
+      return [...PRODUCTS.diamonds, ...PRODUCTS.vouchers, ...PRODUCTS.evo].find(p => p.id === state.productId) || null;
+    }
+
+    function getPayment() {
+      return PAYMENTS.find(p => p.id === state.paymentId) || null;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function setCurrency(curr) {
+      state.currency = curr;
+      document.querySelectorAll(".curr-btn").forEach(b => b.classList.toggle("active", b.dataset.curr === curr));
+      renderProducts();
+      updateSummary();
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      renderProducts();
+    }
+
+    function verifyId() {
+      const input = document.getElementById("playerId");
+      const clean = input.value.replace(/\D/g, "");
+      if (clean.length < 5) {
+        showToast("Введите корректный ID (от 5 цифр)");
+        return;
+      }
+      state.playerId = clean;
+      input.value = clean;
+      document.getElementById("verifiedIdText").textContent = clean;
+      document.getElementById("accountPill").classList.add("show");
+      updateSummary();
+    }
+
+    function resetId() {
+      document.getElementById("accountPill").classList.remove("show");
+      document.getElementById("playerId").focus();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (CONFIG.promos[code]) {
+        state.discount = CONFIG.promos[code];
+        state.promoCode = code;
+        showToast(`Промокод ${code} применён`);
+      } else {
+        state.discount = 0;
+        state.promoCode = "";
+        showToast("Промокод не найден");
+      }
+      updateSummary();
+    }
+
+    function renderProducts() {
+      document.getElementById("productsGrid").innerHTML = PRODUCTS[state.tab].map(p => `
+        <div class="product-card ${state.productId === p.id ? "active" : ""}" onclick="selectProduct('${p.id}')">
+          ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+          <div class="p-icon">${p.icon}</div>
+          <div class="p-name">${p.name}</div>
+          <div class="p-bonus">${p.bonus}</div>
+          <div class="p-price">${formatPrice(p.baseTjs)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderPayments() {
+      document.getElementById("paymentsGrid").innerHTML = PAYMENTS.map(p => `
+        <div class="pay-card ${state.paymentId === p.id ? "active" : ""}" onclick="selectPayment('${p.id}')">
+          <div class="pay-icon">${p.icon}</div>
+          <div>
+            <div class="pay-name">${p.name}</div>
+            <div class="pay-sub">${p.sub}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectProduct(id) {
+      state.productId = id;
+      renderProducts();
+      updateSummary();
+    }
+
+    function selectPayment(id) {
+      state.paymentId = id;
+      renderPayments();
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const prod = getProduct();
+      const pay = getPayment();
+      const finalTjs = prod ? prod.baseTjs * (1 - state.discount) : 0;
+      const discTjs = prod ? prod.baseTjs * state.discount : 0;
+
+      document.getElementById("sumId").textContent = state.playerId || "—";
+      document.getElementById("sumProd").textContent = prod ? prod.name : "—";
+      document.getElementById("sumPay").textContent = pay ? pay.name : "—";
+      document.getElementById("sumDisc").textContent = discTjs > 0 ? `-${formatPrice(discTjs)}` : "0";
+      document.getElementById("sumTotal").textContent = formatPrice(finalTjs);
+
+      document.getElementById("mobInfo").textContent = prod ? `${prod.name} • ${pay ? pay.name : ""}` : "Выберите товар";
+      document.getElementById("mobTotal").textContent = formatPrice(finalTjs);
+
+      const reqText = document.getElementById("reqText");
+      const copyBtn = document.getElementById("copyReqBtn");
+      if (pay) {
+        reqText.textContent = `${pay.name}: ${pay.req}`;
+        copyBtn.disabled = false;
+      } else {
+        reqText.textContent = "Выберите способ оплаты, чтобы увидеть реквизиты.";
+        copyBtn.disabled = true;
+      }
+      document.getElementById("errorMsg").style.display = "none";
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text).catch(() => {
+        const el = document.createElement("textarea");
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+      });
+      showToast(msg);
+    }
+
+    function copyRequisites() {
+      const pay = getPayment();
+      if (pay) copyText(pay.req, "Реквизиты скопированы");
+    }
+
+    function buildOrderText() {
+      const prod = getProduct();
+      const pay = getPayment();
+      const finalTjs = prod.baseTjs * (1 - state.discount);
+      return [
+        "Новый заказ Free Fire:",
+        `ID игрока: ${state.playerId}`,
+        `Товар: ${prod.name} (${prod.bonus})`,
+        `Оплата: ${pay.name} (${pay.req})`,
+        state.promoCode ? `Промокод: ${state.promoCode}` : null,
+        `Итого к оплате: ${formatPrice(finalTjs)}`
+      ].filter(Boolean).join("\n");
+    }
+
+    function openCheckout() {
+      const id = document.getElementById("playerId").value.replace(/\D/g, "");
+      if (id.length < 5) {
+        const err = document.getElementById("errorMsg");
+        err.textContent = "Введите ID игрока (минимум 5 цифр).";
+        err.style.display = "block";
+        showToast("Введите ID игрока");
+        return;
+      }
+      state.playerId = id;
+      updateSummary();
+      document.getElementById("orderText").value = buildOrderText();
+      document.getElementById("orderModal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("orderModal").classList.remove("show");
+    }
+
+    function copyOrder() {
+      copyText(document.getElementById("orderText").value, "Текст заказа скопирован");
+    }
+
+    function sendTelegram() {
+      const url = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(document.getElementById("orderText").value)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("playerId").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 15);
+      state.playerId = e.target.value;
+      updateSummary();
+    });
+
+    renderProducts();
+    renderPayments();
+    updateSummary();
+  </script>
+</body>
+</html>
